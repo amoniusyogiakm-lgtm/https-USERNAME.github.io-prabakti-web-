@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Prabakti Saudara Dakara</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f6f7fb;margin:0;padding:0;}
+.container{max-width:400px;margin:50px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.1);}
+input{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:5px;}
+button{width:100%;padding:10px;margin-top:10px;border:none;border-radius:5px;background:#1e40af;color:#fff;font-weight:bold;}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Login</h2>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="msg" style="color:red;"></p>
+<script>
+// Data akun
+const users = [
+{username:'amonius',password:'121212',role:'admin'},
+{username:'blasius',password:'123',role:'user'},
+{username:'muhammad',password:'123',role:'user'},
+{username:'sajam',password:'123',role:'user'},
+{username:'padli',password:'123',role:'user'},
+{username:'mardi',password:'123',role:'user'},
+{username:'didi',password:'123',role:'user'},
+{username:'achmad',password:'123',role:'user'},
+{username:'wahyudin',password:'123',role:'user'},
+{username:'hadi',password:'123',role:'user'},
+{username:'asmunir',password:'123',role:'user'},
+{username:'mfauzan',password:'123',role:'user'},
+{username:'andi',password:'123',role:'user'},
+{username:'rafael',password:'123',role:'user'},
+{username:'mardiansyah',password:'123',role:'user'},
+{username:'nathaza',password:'123',role:'user'},
+{username:'donny',password:'123',role:'user'},
+{username:'dwi',password:'123',role:'user'},
+{username:'yason',password:'123',role:'user'},
+{username:'aprilianus',password:'123',role:'user'},
+{username:'perinton',password:'123',role:'user'},
+{username:'yopin',password:'123',role:'user'},
+{username:'joni',password:'123',role:'user'},
+{username:'stephanus',password:'123',role:'user'},
+{username:'suharman',password:'123',role:'user'}
+];
+
+function login(){
+const u=document.getElementById('username').value.trim();
+const p=document.getElementById('password').value.trim();
+const msg=document.getElementById('msg');
+const user=users.find(x=>x.username===u && x.password===p);
+if(!user){msg.textContent="Username atau password salah";return;}
+if(user.role==='admin'){window.location.href='admin.html';}
+else{localStorage.setItem('user',u);window.location.href='user.html';}
+}
+</script>
+</div>
+</body>
+</html>

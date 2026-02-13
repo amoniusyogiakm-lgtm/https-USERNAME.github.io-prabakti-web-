@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f6f7fb;margin:0;padding:0;}
+header{background:#1e40af;color:#fff;padding:20px;text-align:center;}
+main{padding:20px;max-width:1000px;margin:auto;}
+table{width:100%;border-collapse:collapse;margin-top:20px;}
+th,td{padding:8px;border:1px solid #ddd;text-align:left;}
+th{background:#eef2ff;}
+button{padding:5px 10px;margin:2px;border:none;border-radius:5px;color:#fff;background:#1e40af;cursor:pointer;}
+</style>
+</head>
+<body>
+<header>
+<h1>Admin Dashboard</h1>
+<a href="index.html" style="color:#fff;text-decoration:underline;">Halaman Publik</a>
+</header>
+<main>
+<h2>Data Karyawan & Pengajuan APD</h2>
+<table id="employeeTable">
+<tr><th>ID</th><th>Nama</th><th>Jabatan</th><th>Ukuran Baju</th><th>Ukuran Sepatu</th></tr>
+</table>
+<script>
+// Pre-fill data karyawan
+const employees=[
+{ID:'251016002',Nama:'Blasius Liq',Jabatan:'Master Loading',Baju:'M',Sepatu:'42'},
+{ID:'251016003',Nama:'Muhammad Ahmad',Jabatan:'Master Loading',Baju:'M',Sepatu:'42'},
+{ID:'251016004',Nama:'Sajam',Jabatan:'Foreman Stockpile',Baju:'M',Sepatu:'42'},
+{ID:'251016005',Nama:'Amonius Yogi',Jabatan:'HRGA',Baju:'L',Sepatu:'42'},
+{ID:'251016011',Nama:'Padli',Jabatan:'Asst. Master Loading',Baju:'M',Sepatu:'42'},
+{ID:'251016012',Nama:'Mardi',Jabatan:'Asst. Master Loading',Baju:'M',Sepatu:'42'},
+{ID:'251016014',Nama:'Didi Sugianto',Jabatan:'Crew Barging',Baju:'M',Sepatu:'42'},
+{ID:'251016013',Nama:'Achmad Zurzani',Jabatan:'Crew Barging',Baju:'M',Sepatu:'42'},
+{ID:'251016016',Nama:'M. Wahyudin Utomo',Jabatan:'Excavator Operator < 30 Ton',Baju:'L',Sepatu:'42'},
+{ID:'251016015',Nama:'Hadi Ismanto',Jabatan:'Excavator Operator < 30 Ton',Baju:'L',Sepatu:'42'},
+{ID:'251016006',Nama:'Asmunir',Jabatan:'Wheel Loader Operator < 30 Ton',Baju:'M',Sepatu:'42'},
+{ID:'251016007',Nama:'M.Fauzan',Jabatan:'Wheel Loader Operator < 30 Ton',Baju:'M',Sepatu:'42'},
+{ID:'251016018',Nama:'Andi',Jabatan:'Wheel Loader Operator < 30 Ton',Baju:'M',Sepatu:'42'},
+{ID:'251016017',Nama:'Rafael Kristianus Yoga',Jabatan:'Wheel Loader Operator < 30 Ton',Baju:'M',Sepatu:'42'},
+{ID:'251016008',Nama:'Mardiansyah',Jabatan:'Security',Baju:'M',Sepatu:'42'},
+{ID:'251106009',Nama:'Nathaza Desty Abitha',Jabatan:'Admin',Baju:'M',Sepatu:'42'},
+{ID:'230801010',Nama:'Donny Setiawan',Jabatan:'Fuelman',Baju:'M',Sepatu:'42'},
+{ID:'251114011',Nama:'Dwi Saputro',Jabatan:'Mekanik 3 A2B',Baju:'M',Sepatu:'42'},
+{ID:'251210013',Nama:'Yason',Jabatan:'Foreman Stockpile',Baju:'M',Sepatu:'42'},
+{ID:'251226014',Nama:'Aprilianus',Jabatan:'Foreman Stockpile',Baju:'M',Sepatu:'42'},
+{ID:'251229015',Nama:'Perinton Hendra',Jabatan:'Wheel Loader Operator < 30 Ton',Baju:'M',Sepatu:'42'},
+{ID:'260106016',Nama:'Yopin',Jabatan:'Mekanik 3 A2B',Baju:'M',Sepatu:'42'},
+{ID:'260109017',Nama:'Joni',Jabatan:'Crew Barging',Baju:'M',Sepatu:'42'},
+{ID:'260109018',Nama:'Stephanus',Jabatan:'Motoris',Baju:'M',Sepatu:'42'},
+{ID:'260202019',Nama:'Suharman',Jabatan:'SPV',Baju:'L',Sepatu:'42'},
+];
+const table=document.getElementById('employeeTable');
+employees.forEach(e=>{
+const tr=document.createElement('tr');
+tr.innerHTML=`<td>${e.ID}</td><td>${e.Nama}</td><td>${e.Jabatan}</td><td>${e.Baju}</td><td>${e.Sepatu}</td>`;
+table.appendChild(tr);
+});
+</script>
+</main>
+</body>
+</html>

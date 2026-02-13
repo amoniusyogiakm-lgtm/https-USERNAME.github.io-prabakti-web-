@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Karyawan</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f6f7fb;margin:0;padding:0;}
+header{background:#1e40af;color:#fff;padding:20px;text-align:center;}
+main{padding:20px;max-width:900px;margin:auto;}
+table{width:100%;border-collapse:collapse;margin-top:20px;}
+th,td{padding:8px;border:1px solid #ddd;text-align:left;}
+th{background:#eef2ff;}
+button{padding:5px 10px;margin:2px;border:none;border-radius:5px;color:#fff;background:#1e40af;cursor:pointer;}
+</style>
+</head>
+<body>
+<header>
+<h1>Dashboard Karyawan</h1>
+<a href="index.html" style="color:#fff;text-decoration:underline;">Halaman Publik</a>
+</header>
+<main>
+<h2>Data Pribadi</h2>
+<p id="userInfo"></p>
+<h2>Status Pengajuan APD</h2>
+<table id="apdTable">
+<tr><th>Tanggal</th><th>Jenis APD</th><th>Status</th></tr>
+</table>
+<button onclick="alert('Fitur Ajukan Pengajuan APD akan menyusul')">Ajukan Pengajuan APD</button>
+<script>
+const username=localStorage.getItem('user');
+if(!username){alert('Silahkan login');window.location.href='login.html';}
+const employeeData={
+'blasius':{ID:'251016002',Nama:'Blasius Liq',Jabatan:'Master Loading',Baju:'M',Sepatu:'42'},
+'muhammad':{ID:'251016003',Nama:'Muhammad Ahmad',Jabatan:'Master Loading',Baju:'M',Sepatu:'42'},
+// ... sama seperti admin.html prefill data
+'padli':{ID:'251016011',Nama:'Padli',Jabatan:'Asst. Master Loading',Baju:'M',Sepatu:'42'},
+'amonius':{ID:'251016005',Nama:'Amonius Yogi',Jabatan:'HRGA',Baju:'L',Sepatu:'42'}
+};
+const user=employeeData[username];
+document.getElementById('userInfo').innerHTML=`ID: ${user.ID}<br>Nama: ${user.Nama}<br>Jabatan: ${user.Jabatan}<br>Ukuran Baju: ${user.Baju}<br>Ukuran Sepatu: ${user.Sepatu}`;
+</script>
+</main>
+</body>
+</html>
